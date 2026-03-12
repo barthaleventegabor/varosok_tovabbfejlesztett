@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { CityService } from '../shared/city.service';
 import { CityfilterPipe } from '../shared/pipe/cityfilter-pipe';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormControl, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-city',
@@ -11,9 +11,18 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 })
 export class CityComponent {
   cityService = inject(CityService)
+  builder = inject(FormBuilder)
   cityList: any
-  actIdentifier = '';
-  identifierFilter = new FormControl('');
+  
+
+
+  cityForm = this.builder.group({
+    id:[''],
+    identifier: [''],
+    energyDemand: [''],
+    status: [''],
+    location: ['']
+  })
 
   ngOnInit() {
     this.getCities()
